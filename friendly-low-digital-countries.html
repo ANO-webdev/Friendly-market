@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top 10 Friendly & Low-Digital Markets</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --card: #1a1a26;
+    --card-hover: #202030;
+    --border: #2a2a3e;
+    --accent: #f0c040;
+    --accent2: #e05a8a;
+    --accent3: #40d0a0;
+    --text: #e8e8f0;
+    --muted: #7070a0;
+    --dim: #404060;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(240,192,64,0.04) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(224,90,138,0.04) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .header {
+    padding: 40px 24px 24px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+  }
+  .header-tag {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(22px, 5vw, 36px);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--text);
+  }
+  h1 span { color: var(--accent); }
+  .header-sub {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+    max-width: 500px;
+    line-height: 1.6;
+  }
+  .header-meta {
+    margin-top: 12px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .meta-pill.active { border-color: var(--accent); color: var(--accent); }
+
+  /* REGION TABS */
+  .tabs-wrap {
+    padding: 16px 24px 0;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 10;
+  }
+  .tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    position: relative;
+    bottom: -1px;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN CONTENT */
+  .main { padding: 24px; position: relative; z-index: 1; }
+  .region-panel { display: none; }
+  .region-panel.active { display: block; }
+
+  /* RANK HEADER */
+  .rank-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .rank-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    min-width: 40px;
+  }
+  .rank-info h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .rank-info p {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px;
+    letter-spacing: 1px;
+  }
+  .rank-badges {
+    margin-left: auto;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .badge {
+    font-size: 9px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+  .badge-warm { background: rgba(240,192,64,0.15); color: var(--accent); border: 1px solid rgba(240,192,64,0.3); }
+  .badge-digital { background: rgba(224,90,138,0.15); color: var(--accent2); border: 1px solid rgba(224,90,138,0.3); }
+  .badge-pay { background: rgba(64,208,160,0.12); color: var(--accent3); border: 1px solid rgba(64,208,160,0.25); }
+
+  /* COUNTRY CARD */
+  .country-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .country-card:hover { border-color: var(--dim); }
+  .country-card.expanded { border-color: var(--accent); }
+
+  .card-header {
+    padding: 16px 18px;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    user-select: none;
+  }
+  .country-rank {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--dim);
+  }
+  .country-card.expanded .country-rank { color: var(--accent); }
+  .card-main h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .flag { font-size: 18px; }
+  .card-main .tagline {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 3px;
+    letter-spacing: 0.5px;
+  }
+  .card-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+  .price-tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent3);
+  }
+  .no-web-pct {
+    font-size: 10px;
+    color: var(--accent2);
+    letter-spacing: 0.5px;
+  }
+  .chevron {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+    transition: transform 0.3s;
+  }
+  .country-card.expanded .chevron { transform: rotate(180deg); }
+
+  /* CONFIDENCE DOTS */
+  .conf-dots { display: flex; gap: 3px; align-items: center; }
+  .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--dim);
+  }
+  .dot.filled { background: var(--accent); }
+
+  /* CARD BODY */
+  .card-body {
+    display: none;
+    padding: 0 18px 18px;
+    border-top: 1px solid var(--border);
+  }
+  .country-card.expanded .card-body { display: block; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .stat-label {
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .stat-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .stat-src {
+    font-size: 8px;
+    color: var(--dim);
+    margin-top: 2px;
+  }
+
+  /* PAYMENT TAGS */
+  .pay-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .pay-tag {
+    font-size: 9px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(64,208,160,0.1);
+    color: var(--accent3);
+    border: 1px solid rgba(64,208,160,0.2);
+    letter-spacing: 0.5px;
+  }
+
+  /* WARMTH TRAITS */
+  .warmth-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .warmth-tag {
+    font-size: 9px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(240,192,64,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(240,192,64,0.2);
+  }
+
+  /* SUB-REGIONS TABLE */
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 14px 0 8px;
+  }
+  .sub-table { width: 100%; border-collapse: collapse; }
+  .sub-table th {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--dim);
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sub-table td {
+    font-size: 11px;
+    padding: 8px 8px;
+    border-bottom: 1px solid rgba(42,42,62,0.5);
+    vertical-align: middle;
+  }
+  .sub-table tr:last-child td { border-bottom: none; }
+  .industry-name { color: var(--text); }
+  .price-range { color: var(--accent3); font-size: 10px; }
+  .demand-bar-wrap { width: 80px; }
+  .demand-bar {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border);
+    overflow: hidden;
+  }
+  .demand-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    transition: width 0.6s ease;
+  }
+
+  /* INSIGHT BOX */
+  .insight-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: rgba(240,192,64,0.06);
+    border: 1px solid rgba(240,192,64,0.2);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+  }
+  .insight-box .insight-label {
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .insight-box p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .insight-box cite {
+    font-size: 9px;
+    color: var(--dim);
+    display: block;
+    margin-top: 6px;
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 40px;
+    padding: 20px 24px;
+    border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .footer-section h4 {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .footer-section p, .footer-section li {
+    font-size: 10px;
+    color: var(--dim);
+    line-height: 1.8;
+    list-style: none;
+  }
+  .disclaimer {
+    font-size: 9px;
+    color: var(--dim);
+    line-height: 1.6;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 500px) {
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .card-header { grid-template-columns: 30px 1fr auto; }
+    .rank-header { flex-wrap: wrap; }
+    .rank-badges { margin-left: 0; justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-tag">// Client Acquisition Intelligence</div>
+  <h1>Top 10 <span>Friendly &amp; Low-Digital</span><br>Markets Worldwide</h1>
+  <p class="header-sub">Countries ranked by cultural warmth to cold outreach, low SME website adoption, and real opportunity for web design services.</p>
+  <div class="header-meta">
+    <span class="meta-pill active">✦ Web Design Opportunity</span>
+    <span class="meta-pill">Updated Jun 2026</span>
+    <span class="meta-pill">10 Countries</span>
+    <span class="meta-pill">5 Regions</span>
+  </div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('all')">All Markets</button>
+    <button class="tab" onclick="switchTab('latam')">Latin America</button>
+    <button class="tab" onclick="switchTab('africa')">Africa</button>
+    <button class="tab" onclick="switchTab('asia')">Asia</button>
+    <button class="tab" onclick="switchTab('mena')">MENA</button>
+    <button class="tab" onclick="switchTab('europe')">Europe</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ALL -->
+<div class="region-panel active" id="panel-all">
+
+  <!-- ECUADOR -->
+  <div class="country-card" data-region="latam" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="country-rank">01</div>
+      <div class="card-main">
+        <h3><span class="flag">🇪🇨</span> Ecuador</h3>
+        <div class="tagline">Latin America · Quito, Guayaquil · USD Economy</div>
+      </div>
+      <div class="card-right">
+        <div class="price-tag">$300–$900</div>
+        <div class="no-web-pct">~72% no website</div>
+        <div class="conf-dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-label">GDP/Capita</div>
+          <div class="stat-val">$6,400</div>
+          <div class="stat-src">World Bank 2024</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">SMEs</div>
+          <div class="stat-val">~800K</div>
+          <div class="stat-src">INEC Ecuador 2023</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">No Website</div>
+          <div class="stat-val">~72%</div>
+          <div class="stat-src">CAF Digital Report 2023</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Currency</div>
+          <div class="stat-val">USD</div>
+          <div class="stat-src">No conversion needed</div>
+        </div>
+      </div>
+      <div class="section-label">// Payment Methods</div>
+      <div class="pay-row">
+        <span class="pay-tag">Bank Transfer</span>
+        <span class="pay-tag">PayPal</span>
+        <span class="pay-tag">Payoneer</span>
+        <span class="pay-tag">Cash (local)</span>
+        <span class="pay-tag">Nequi/Deuna</span>
+      </div>
+      <div class="section-label">// Cultural Warmth Traits</div>
+      <div class="warmth-row">
+        <span class="warmth-tag">Very responsive on WhatsApp</span>
+        <span class="warmth-tag">Polite & formal tone</span>
+        <span class="warmth-tag">Business-curious</span>
+        <span class="warmth-tag">Respond within minutes</span>
+      </div>
+      <div class="section-label">// Top Industries & Pricing</div>
+      <table class="sub-table">
+        <thead><tr><th>Industry</th><th>Price Range (USD)</th><th>Demand</th></tr></thead>
+        <tbody>
+          <tr><td class="industry-name">Beauty Salons & Spas</td><td class="price-range">$300–$600</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:92%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Restaurants & Cafés</td><td class="price-range">$400–$700</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:85%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Retail & Boutiques</td><td class="price-range">$350–$650</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:78%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Healthcare Clinics</td><td class="price-range">$500–$900</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:70%"></div></div></div></td></tr>
+        </tbody>
+      </table>
+      <div class="insight-box">
+        <div class="insight-label">📊 Market Insight</div>
+        <p>Ecuador uses USD, eliminating forex risk entirely. WhatsApp Business penetration is extremely high — nearly every SME has a WhatsApp number, making cold outreach natural and expected. Beauty and wellness is booming in Quito with new salons opening monthly but almost none have websites.</p>
+        <cite>Sources: CAF Digital Economy Report 2023 · World Bank WDI 2024 · INEC Ecuador</cite>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLOMBIA -->
+  <div class="country-card" data-region="latam" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="country-rank">02</div>
+      <div class="card-main">
+        <h3><span class="flag">🇨🇴</span> Colombia</h3>
+        <div class="tagline">Latin America · Bogotá, Medellín, Cali · COP</div>
+      </div>
+      <div class="card-right">
+        <div class="price-tag">$350–$1,100</div>
+        <div class="no-web-pct">~70% no website</div>
+        <div class="conf-dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-label">GDP/Capita</div><div class="stat-val">$7,100</div><div class="stat-src">World Bank 2024</div></div>
+        <div class="stat-box"><div class="stat-label">SMEs</div><div class="stat-val">~2.5M</div><div class="stat-src">DANE Colombia 2023</div></div>
+        <div class="stat-box"><div class="stat-label">No Website</div><div class="stat-val">~70%</div><div class="stat-src">MinTIC Report 2023</div></div>
+        <div class="stat-box"><div class="stat-label">FX Rate</div><div class="stat-val">1 USD ≈ 4,050 COP</div><div class="stat-src">Jun 2026</div></div>
+      </div>
+      <div class="section-label">// Payment Methods</div>
+      <div class="pay-row">
+        <span class="pay-tag">Nequi</span><span class="pay-tag">Daviplata</span><span class="pay-tag">PayPal</span><span class="pay-tag">Bank Transfer</span><span class="pay-tag">Payoneer</span>
+      </div>
+      <div class="section-label">// Cultural Warmth Traits</div>
+      <div class="warmth-row">
+        <span class="warmth-tag">Extremely warm & chatty</span><span class="warmth-tag">Love WhatsApp voice notes</span><span class="warmth-tag">Very entrepreneurial</span><span class="warmth-tag">Fast decision-makers</span>
+      </div>
+      <div class="section-label">// Top Industries & Pricing</div>
+      <table class="sub-table">
+        <thead><tr><th>Industry</th><th>Price Range (USD)</th><th>Demand</th></tr></thead>
+        <tbody>
+          <tr><td class="industry-name">Beauty & Nail Salons</td><td class="price-range">$350–$700</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:95%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Food Delivery & Restaurants</td><td class="price-range">$400–$800</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:90%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Fashion & Clothing Stores</td><td class="price-range">$500–$1,000</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:82%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Auto Services</td><td class="price-range">$600–$1,100</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:65%"></div></div></div></td></tr>
+        </tbody>
+      </table>
+      <div class="insight-box">
+        <div class="insight-label">📊 Market Insight</div>
+        <p>Colombia is one of the warmest cold-outreach markets in the world. Colombians are naturally conversational and will engage genuinely before saying no. Medellín in particular has a massive beauty industry with thousands of salons, most operating only on Instagram. MinTIC reported only 30% of SMEs have an online presence.</p>
+        <cite>Sources: MinTIC Diagnóstico TIC 2023 · DANE · World Bank 2024</cite>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHILIPPINES -->
+  <div class="country-card" data-region="asia" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="country-rank">03</div>
+      <div class="card-main">
+        <h3><span class="flag">🇵🇭</span> Philippines</h3>
+        <div class="tagline">Southeast Asia · Manila, Cebu, Davao · PHP</div>
+      </div>
+      <div class="card-right">
+        <div class="price-tag">$300–$900</div>
+        <div class="no-web-pct">~75% no website</div>
+        <div class="conf-dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-label">GDP/Capita</div><div class="stat-val">$4,000</div><div class="stat-src">World Bank 2024</div></div>
+        <div class="stat-box"><div class="stat-label">SMEs</div><div class="stat-val">~1.1M</div><div class="stat-src">PSA Philippines 2023</div></div>
+        <div class="stat-box"><div class="stat-label">No Website</div><div class="stat-val">~75%</div><div class="stat-src">DTI Digital Survey 2023</div></div>
+        <div class="stat-box"><div class="stat-label">FX Rate</div><div class="stat-val">1 USD ≈ 57 PHP</div><div class="stat-src">Jun 2026</div></div>
+      </div>
+      <div class="section-label">// Payment Methods</div>
+      <div class="pay-row">
+        <span class="pay-tag">GCash</span><span class="pay-tag">Maya</span><span class="pay-tag">PayPal</span><span class="pay-tag">Bank Transfer (BPI)</span><span class="pay-tag">Wise</span>
+      </div>
+      <div class="section-label">// Cultural Warmth Traits</div>
+      <div class="warmth-row">
+        <span class="warmth-tag">English-speaking</span><span class="warmth-tag">Extremely polite</span><span class="warmth-tag">No cold-call resistance</span><span class="warmth-tag">Facebook/Messenger-first</span>
+      </div>
+      <div class="section-label">// Top Industries & Pricing</div>
+      <table class="sub-table">
+        <thead><tr><th>Industry</th><th>Price Range (USD)</th><th>Demand</th></tr></thead>
+        <tbody>
+          <tr><td class="industry-name">Salons & Beauty</td><td class="price-range">$300–$600</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:90%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Food & Catering</td><td class="price-range">$350–$700</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:88%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Real Estate Agents</td><td class="price-range">$500–$900</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:75%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Tutoring & Schools</td><td class="price-range">$400–$800</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:70%"></div></div></div></td></tr>
+        </tbody>
+      </table>
+      <div class="insight-box">
+        <div class="insight-label">📊 Market Insight</div>
+        <p>Filipinos are among the friendliest people in the world and English is an official language — making outreach effortless. Most SMEs rely on Facebook Pages instead of websites. DTI found 75% of micro-businesses have no website. GCash makes payment simple and instant.</p>
+        <cite>Sources: DTI MSME Development Plan 2023 · PSA · World Bank 2024</cite>
+      </div>
+    </div>
+  </div>
+
+  <!-- GHANA -->
+  <div class="country-card" data-region="africa" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="country-rank">04</div>
+      <div class="card-main">
+        <h3><span class="flag">🇬🇭</span> Ghana</h3>
+        <div class="tagline">West Africa · Accra, Kumasi, Takoradi · GHS</div>
+      </div>
+      <div class="card-right">
+        <div class="price-tag">$200–$700</div>
+        <div class="no-web-pct">~85% no website</div>
+        <div class="conf-dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-label">GDP/Capita</div><div class="stat-val">$2,500</div><div class="stat-src">World Bank 2024</div></div>
+        <div class="stat-box"><div class="stat-label">SMEs</div><div class="stat-val">~1.5M</div><div class="stat-src">Ghana Statistical Svc 2023</div></div>
+        <div class="stat-box"><div class="stat-label">No Website</div><div class="stat-val">~85%</div><div class="stat-src">GSMA Digital Report 2024</div></div>
+        <div class="stat-box"><div class="stat-label">FX Rate</div><div class="stat-val">1 USD ≈ 15.5 GHS</div><div class="stat-src">Jun 2026</div></div>
+      </div>
+      <div class="section-label">// Payment Methods</div>
+      <div class="pay-row">
+        <span class="pay-tag">MTN MoMo</span><span class="pay-tag">Vodafone Cash</span><span class="pay-tag">Paystack</span><span class="pay-tag">Bank Transfer</span><span class="pay-tag">Wise</span>
+      </div>
+      <div class="section-label">// Cultural Warmth Traits</div>
+      <div class="warmth-row">
+        <span class="warmth-tag">Very friendly & open</span><span class="warmth-tag">English-speaking</span><span class="warmth-tag">Community-trust driven</span><span class="warmth-tag">Quick WhatsApp reply</span>
+      </div>
+      <div class="section-label">// Top Industries & Pricing</div>
+      <table class="sub-table">
+        <thead><tr><th>Industry</th><th>Price Range (USD)</th><th>Demand</th></tr></thead>
+        <tbody>
+          <tr><td class="industry-name">Restaurants & Chop Bars</td><td class="price-range">$200–$450</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:92%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Beauty & Braiding</td><td class="price-range">$200–$400</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:88%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Clothing & Fashion</td><td class="price-range">$300–$600</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:80%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Hotels & Guesthouses</td><td class="price-range">$400–$700</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:85%"></div></div></div></td></tr>
+        </tbody>
+      </table>
+      <div class="insight-box">
+        <div class="insight-label">📊 Market Insight</div>
+        <p>Ghana has one of Africa's highest WhatsApp usage rates and businesses actively use it for sales. GSMA reported 85% of SMEs have no website despite strong mobile internet usage. Takoradi and Kumasi are especially underserved compared to Accra. MTN Mobile Money makes payment frictionless.</p>
+        <cite>Sources: GSMA Mobile Economy SSA 2024 · Ghana Statistical Service · World Bank</cite>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOROCCO -->
+  <div class="country-card" data-region="mena" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="country-rank">05</div>
+      <div class="card-main">
+        <h3><span class="flag">🇲🇦</span> Morocco</h3>
+        <div class="tagline">North Africa / MENA · Casablanca, Marrakech · MAD</div>
+      </div>
+      <div class="card-right">
+        <div class="price-tag">$400–$1,200</div>
+        <div class="no-web-pct">~78% no website</div>
+        <div class="conf-dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-label">GDP/Capita</div><div class="stat-val">$4,300</div><div class="stat-src">World Bank 2024</div></div>
+        <div class="stat-box"><div class="stat-label">SMEs</div><div class="stat-val">~600K</div><div class="stat-src">HCP Maroc 2023</div></div>
+        <div class="stat-box"><div class="stat-label">No Website</div><div class="stat-val">~78%</div><div class="stat-src">ANRT Digital Report 2023</div></div>
+        <div class="stat-box"><div class="stat-label">FX Rate</div><div class="stat-val">1 USD ≈ 10.2 MAD</div><div class="stat-src">Jun 2026</div></div>
+      </div>
+      <div class="section-label">// Payment Methods</div>
+      <div class="pay-row">
+        <span class="pay-tag">CIH Bank Transfer</span><span class="pay-tag">PayPal</span><span class="pay-tag">Payoneer</span><span class="pay-tag">Wise</span><span class="pay-tag">Cash (local)</span>
+      </div>
+      <div class="section-label">// Cultural Warmth Traits</div>
+      <div class="warmth-row">
+        <span class="warmth-tag">Extremely hospitable culture</span><span class="warmth-tag">French or Arabic outreach</span><span class="warmth-tag">Respect-driven decisions</span><span class="warmth-tag">WhatsApp dominant</span>
+      </div>
+      <div class="section-label">// Top Industries & Pricing</div>
+      <table class="sub-table">
+        <thead><tr><th>Industry</th><th>Price Range (USD)</th><th>Demand</th></tr></thead>
+        <tbody>
+          <tr><td class="industry-name">Riads & Hotels</td><td class="price-range">$700–$1,200</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:90%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Hammams & Spas</td><td class="price-range">$400–$800</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:85%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Restaurants</td><td class="price-range">$400–$700</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:82%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Artisan & Craft Shops</td><td class="price-range">$500–$900</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:75%"></div></div></div></td></tr>
+        </tbody>
+      </table>
+      <div class="insight-box">
+        <div class="insight-label">📊 Market Insight</div>
+        <p>Morocco has a thriving tourism economy with thousands of riads, restaurants, and hammams — most without websites. Moroccans are known for exceptional hospitality and this extends to business conversations. ANRT found 78% of small businesses have no web presence. French-language outreach works very well in Casablanca and Marrakech.</p>
+        <cite>Sources: ANRT Tableau de Bord TIC 2023 · HCP Maroc · World Bank 2024</cite>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERU -->
+  <div class="country-card" data-region="latam" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="country-rank">06</div>
+      <div class="card-main">
+        <h3><span class="flag">🇵🇪</span> Peru</h3>
+        <div class="tagline">Latin America · Lima, Arequipa, Trujillo · PEN</div>
+      </div>
+      <div class="card-right">
+        <div class="price-tag">$300–$900</div>
+        <div class="no-web-pct">~74% no website</div>
+        <div class="conf-dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-label">GDP/Capita</div><div class="stat-val">$7,800</div><div class="stat-src">World Bank 2024</div></div>
+        <div class="stat-box"><div class="stat-label">SMEs</div><div class="stat-val">~2M</div><div class="stat-src">INEI Peru 2023</div></div>
+        <div class="stat-box"><div class="stat-label">No Website</div><div class="stat-val">~74%</div><div class="stat-src">CAF Digital Report 2023</div></div>
+        <div class="stat-box"><div class="stat-label">FX Rate</div><div class="stat-val">1 USD ≈ 3.75 PEN</div><div class="stat-src">Jun 2026</div></div>
+      </div>
+      <div class="section-label">// Payment Methods</div>
+      <div class="pay-row">
+        <span class="pay-tag">Yape</span><span class="pay-tag">Plin</span><span class="pay-tag">PayPal</span><span class="pay-tag">Bank Transfer</span><span class="pay-tag">Payoneer</span>
+      </div>
+      <div class="section-label">// Cultural Warmth Traits</div>
+      <div class="warmth-row">
+        <span class="warmth-tag">Warm & family-oriented</span><span class="warmth-tag">Curious about tech</span><span class="warmth-tag">Respond well to WhatsApp</span><span class="warmth-tag">Community-trust buyers</span>
+      </div>
+      <div class="section-label">// Top Industries & Pricing</div>
+      <table class="sub-table">
+        <thead><tr><th>Industry</th><th>Price Range (USD)</th><th>Demand</th></tr></thead>
+        <tbody>
+          <tr><td class="industry-name">Restaurants & Cevicherías</td><td class="price-range">$350–$700</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:88%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Beauty Salons</td><td class="price-range">$300–$600</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:85%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Travel & Tour Agencies</td><td class="price-range">$500–$900</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:80%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Legal & Accounting</td><td class="price-range">$600–$900</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:65%"></div></div></div></td></tr>
+        </tbody>
+      </table>
+      <div class="insight-box">
+        <div class="insight-label">📊 Market Insight</div>
+        <p>Peru's food tourism scene is world-famous but most restaurants have zero web presence. Yape (owned by BCP bank) is used by millions for instant transfers, solving payment friction. INEI data shows 74% of small businesses operate without a website, relying entirely on Instagram and WhatsApp.</p>
+        <cite>Sources: CAF Digital Economy 2023 · INEI Peru · World Bank 2024</cite>
+      </div>
+    </div>
+  </div>
+
+  <!-- KENYA -->
+  <div class="country-card" data-region="africa" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="country-rank">07</div>
+      <div class="card-main">
+        <h3><span class="flag">🇰🇪</span> Kenya</h3>
+        <div class="tagline">East Africa · Nairobi, Mombasa · KES</div>
+      </div>
+      <div class="card-right">
+        <div class="price-tag">$250–$800</div>
+        <div class="no-web-pct">~82% no website</div>
+        <div class="conf-dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-label">GDP/Capita</div><div class="stat-val">$2,200</div><div class="stat-src">World Bank 2024</div></div>
+        <div class="stat-box"><div class="stat-label">SMEs</div><div class="stat-val">~7.4M</div><div class="stat-src">Kenya National Bureau 2023</div></div>
+        <div class="stat-box"><div class="stat-label">No Website</div><div class="stat-val">~82%</div><div class="stat-src">GSMA Mobile Economy 2024</div></div>
+        <div class="stat-box"><div class="stat-label">FX Rate</div><div class="stat-val">1 USD ≈ 130 KES</div><div class="stat-src">Jun 2026</div></div>
+      </div>
+      <div class="section-label">// Payment Methods</div>
+      <div class="pay-row">
+        <span class="pay-tag">M-Pesa</span><span class="pay-tag">Paystack</span><span class="pay-tag">Flutterwave</span><span class="pay-tag">Wise</span><span class="pay-tag">PayPal</span>
+      </div>
+      <div class="section-label">// Cultural Warmth Traits</div>
+      <div class="warmth-row">
+        <span class="warmth-tag">English-speaking</span><span class="warmth-tag">Tech-curious entrepreneurs</span><span class="warmth-tag">Very aspirational</span><span class="warmth-tag">Open to new ideas</span>
+      </div>
+      <div class="section-label">// Top Industries & Pricing</div>
+      <table class="sub-table">
+        <thead><tr><th>Industry</th><th>Price Range (USD)</th><th>Demand</th></tr></thead>
+        <tbody>
+          <tr><td class="industry-name">Salons & Barbershops</td><td class="price-range">$250–$500</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:90%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Restaurants & Nyama Choma</td><td class="price-range">$300–$600</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:87%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Accommodation & Airbnb</td><td class="price-range">$400–$800</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:80%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Schools & Tutoring</td><td class="price-range">$350–$700</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:72%"></div></div></div></td></tr>
+        </tbody>
+      </table>
+      <div class="insight-box">
+        <div class="insight-label">📊 Market Insight</div>
+        <p>Kenya is Africa's most mobile-forward economy (M-Pesa invented here) yet 82% of SMEs have no website. Nairobi is a startup hub with a highly aspirational business class that wants to look professional. Business owners respond well to cold WhatsApp messages — especially when you reference their business specifically.</p>
+        <cite>Sources: GSMA Mobile Economy SSA 2024 · Kenya National Bureau of Statistics · World Bank</cite>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIETNAM -->
+  <div class="country-card" data-region="asia" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="country-rank">08</div>
+      <div class="card-main">
+        <h3><span class="flag">🇻🇳</span> Vietnam</h3>
+        <div class="tagline">Southeast Asia · Ho Chi Minh City, Hanoi · VND</div>
+      </div>
+      <div class="card-right">
+        <div class="price-tag">$300–$800</div>
+        <div class="no-web-pct">~76% no website</div>
+        <div class="conf-dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-label">GDP/Capita</div><div class="stat-val">$4,600</div><div class="stat-src">World Bank 2024</div></div>
+        <div class="stat-box"><div class="stat-label">SMEs</div><div class="stat-val">~900K</div><div class="stat-src">GSO Vietnam 2023</div></div>
+        <div class="stat-box"><div class="stat-label">No Website</div><div class="stat-val">~76%</div><div class="stat-src">VINASA Digital Report 2023</div></div>
+        <div class="stat-box"><div class="stat-label">FX Rate</div><div class="stat-val">1 USD ≈ 25,400 VND</div><div class="stat-src">Jun 2026</div></div>
+      </div>
+      <div class="section-label">// Payment Methods</div>
+      <div class="pay-row">
+        <span class="pay-tag">MoMo (VN)</span><span class="pay-tag">ZaloPay</span><span class="pay-tag">Bank Transfer</span><span class="pay-tag">PayPal</span><span class="pay-tag">Wise</span>
+      </div>
+      <div class="section-label">// Cultural Warmth Traits</div>
+      <div class="warmth-row">
+        <span class="warmth-tag">Business-forward culture</span><span class="warmth-tag">Very entrepreneurial</span><span class="warmth-tag">Zalo messaging preferred</span><span class="warmth-tag">Relationship-first deals</span>
+      </div>
+      <div class="section-label">// Top Industries & Pricing</div>
+      <table class="sub-table">
+        <thead><tr><th>Industry</th><th>Price Range (USD)</th><th>Demand</th></tr></thead>
+        <tbody>
+          <tr><td class="industry-name">Spas & Wellness</td><td class="price-range">$300–$600</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:88%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Restaurants & Pho Shops</td><td class="price-range">$300–$600</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:85%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Fashion & Tailoring</td><td class="price-range">$400–$700</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:78%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Cafés & Coffee Shops</td><td class="price-range">$350–$650</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:82%"></div></div></div></td></tr>
+        </tbody>
+      </table>
+      <div class="insight-box">
+        <div class="insight-label">📊 Market Insight</div>
+        <p>Vietnam has one of Asia's fastest-growing SME sectors but VINASA reported 76% of small businesses have no professional website. Ho Chi Minh City alone has thousands of cafés, spas, and fashion shops that exist only on Facebook or Zalo. Outreach via Zalo (Vietnamese super-app) is highly effective.</p>
+        <cite>Sources: VINASA Vietnam ICT 2023 · GSO Vietnam · World Bank 2024</cite>
+      </div>
+    </div>
+  </div>
+
+  <!-- SENEGAL -->
+  <div class="country-card" data-region="africa" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="country-rank">09</div>
+      <div class="card-main">
+        <h3><span class="flag">🇸🇳</span> Senegal</h3>
+        <div class="tagline">West Africa · Dakar, Thiès · XOF (CFA)</div>
+      </div>
+      <div class="card-right">
+        <div class="price-tag">$200–$600</div>
+        <div class="no-web-pct">~88% no website</div>
+        <div class="conf-dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-label">GDP/Capita</div><div class="stat-val">$1,700</div><div class="stat-src">World Bank 2024</div></div>
+        <div class="stat-box"><div class="stat-label">SMEs</div><div class="stat-val">~400K</div><div class="stat-src">ANSD Sénégal 2023</div></div>
+        <div class="stat-box"><div class="stat-label">No Website</div><div class="stat-val">~88%</div><div class="stat-src">GSMA Digital Report 2024</div></div>
+        <div class="stat-box"><div class="stat-label">FX Rate</div><div class="stat-val">1 USD ≈ 610 XOF</div><div class="stat-src">Jun 2026</div></div>
+      </div>
+      <div class="section-label">// Payment Methods</div>
+      <div class="pay-row">
+        <span class="pay-tag">Orange Money</span><span class="pay-tag">Wave</span><span class="pay-tag">PayDunya</span><span class="pay-tag">Bank Transfer</span><span class="pay-tag">Wise</span>
+      </div>
+      <div class="section-label">// Cultural Warmth Traits</div>
+      <div class="warmth-row">
+        <span class="warmth-tag">Teranga (legendary hospitality)</span><span class="warmth-tag">French outreach works well</span><span class="warmth-tag">Very WhatsApp-active</span><span class="warmth-tag">Community referrals strong</span>
+      </div>
+      <div class="section-label">// Top Industries & Pricing</div>
+      <table class="sub-table">
+        <thead><tr><th>Industry</th><th>Price Range (USD)</th><th>Demand</th></tr></thead>
+        <tbody>
+          <tr><td class="industry-name">Restaurants & Thiéboudienne</td><td class="price-range">$200–$450</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:87%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Fashion & Atelier</td><td class="price-range">$250–$500</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:82%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Hotels & Maisons d'hôte</td><td class="price-range">$350–$600</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:78%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Salons & Beauty</td><td class="price-range">$200–$400</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:85%"></div></div></div></td></tr>
+        </tbody>
+      </table>
+      <div class="insight-box">
+        <div class="insight-label">📊 Market Insight</div>
+        <p>Senegal is known for "Teranga" — a cultural philosophy of extreme hospitality. Business owners are genuinely open to conversation even with strangers. Wave app has disrupted mobile payments making transfers instant and free. Dakar's fashion industry is growing internationally but almost no designers have websites.</p>
+        <cite>Sources: GSMA Mobile Economy SSA 2024 · ANSD Sénégal · World Bank 2024</cite>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTUGAL -->
+  <div class="country-card" data-region="europe" onclick="toggleCard(this)">
+    <div class="card-header">
+      <div class="country-rank">10</div>
+      <div class="card-main">
+        <h3><span class="flag">🇵🇹</span> Portugal</h3>
+        <div class="tagline">Southern Europe · Lisbon, Porto, Braga · EUR</div>
+      </div>
+      <div class="card-right">
+        <div class="price-tag">$700–$2,500</div>
+        <div class="no-web-pct">~62% no website</div>
+        <div class="conf-dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div>
+        </div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-label">GDP/Capita</div><div class="stat-val">$25,000</div><div class="stat-src">World Bank 2024</div></div>
+        <div class="stat-box"><div class="stat-label">SMEs</div><div class="stat-val">~1.3M</div><div class="stat-src">INE Portugal 2023</div></div>
+        <div class="stat-box"><div class="stat-label">No Website</div><div class="stat-val">~62%</div><div class="stat-src">Eurostat Digital SME 2024</div></div>
+        <div class="stat-box"><div class="stat-label">Currency</div><div class="stat-val">EUR (€)</div><div class="stat-src">Eurozone</div></div>
+      </div>
+      <div class="section-label">// Payment Methods</div>
+      <div class="pay-row">
+        <span class="pay-tag">MB Way</span><span class="pay-tag">SEPA Transfer</span><span class="pay-tag">PayPal</span><span class="pay-tag">Wise</span><span class="pay-tag">Stripe</span>
+      </div>
+      <div class="section-label">// Cultural Warmth Traits</div>
+      <div class="warmth-row">
+        <span class="warmth-tag">Friendly & unhurried</span><span class="warmth-tag">Not aggressive like N. Europe</span><span class="warmth-tag">WhatsApp common in business</span><span class="warmth-tag">Respond to personal touch</span>
+      </div>
+      <div class="section-label">// Top Industries & Pricing</div>
+      <table class="sub-table">
+        <thead><tr><th>Industry</th><th>Price Range (USD)</th><th>Demand</th></tr></thead>
+        <tbody>
+          <tr><td class="industry-name">Restaurants & Tascas</td><td class="price-range">$800–$1,800</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:85%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Accommodation & B&Bs</td><td class="price-range">$900–$2,000</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:88%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Bakeries & Pastelarias</td><td class="price-range">$700–$1,500</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:80%"></div></div></div></td></tr>
+          <tr><td class="industry-name">Craftsmen & Artisans</td><td class="price-range">$800–$1,800</td><td><div class="demand-bar-wrap"><div class="demand-bar"><div class="demand-fill" style="width:72%"></div></div></div></td></tr>
+        </tbody>
+      </table>
+      <div class="insight-box">
+        <div class="insight-label">📊 Market Insight</div>
+        <p>Portugal is the friendliest country in Western Europe for cold outreach — unlike Germany or Scandinavia, Portuguese SME owners take time to talk. Eurostat's 2024 Digital Economy Index shows 62% of small businesses lack websites despite high internet penetration. Highest EUR revenue potential on this list.</p>
+        <cite>Sources: Eurostat Digital Economy & Society Index 2024 · INE Portugal · World Bank</cite>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end all panel -->
+
+<!-- LATAM PANEL -->
+<div class="region-panel" id="panel-latam">
+  <div class="rank-header">
+    <div class="rank-num">🌎</div>
+    <div class="rank-info"><h2>Latin America</h2><p>ECUADOR · COLOMBIA · PERU</p></div>
+    <div class="rank-badges">
+      <span class="badge badge-warm">Very Warm Culture</span>
+      <span class="badge badge-digital">High No-Website Rate</span>
+      <span class="badge badge-pay">WhatsApp Dominant</span>
+    </div>
+  </div>
+  <p style="font-size:11px;color:var(--muted);margin-bottom:16px;">Spanish-speaking, WhatsApp-first markets with some of the warmest cold-outreach responses in the world. Switch to "All Markets" tab and expand #1, #2, #6 for full details.</p>
+  <div style="display:grid;gap:8px;">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;">
+      <div><span style="font-family:Syne,sans-serif;font-weight:700;">#01 🇪🇨 Ecuador</span><br><span style="font-size:10px;color:var(--muted);">$300–$900 · ~72% no website · USD</span></div>
+      <span class="badge badge-warm">⭐ Best Entry</span>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;">
+      <div><span style="font-family:Syne,sans-serif;font-weight:700;">#02 🇨🇴 Colombia</span><br><span style="font-size:10px;color:var(--muted);">$350–$1,100 · ~70% no website · COP</span></div>
+      <span class="badge badge-digital">⭐ Largest SME Pool</span>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;">
+      <div><span style="font-family:Syne,sans-serif;font-weight:700;">#06 🇵🇪 Peru</span><br><span style="font-size:10px;color:var(--muted);">$300–$900 · ~74% no website · PEN</span></div>
+      <span class="badge badge-pay">⭐ Food Industry Gold</span>
+    </div>
+  </div>
+</div>
+
+<!-- AFRICA PANEL -->
+<div class="region-panel" id="panel-africa">
+  <div class="rank-header">
+    <div class="rank-num">🌍</div>
+    <div class="rank-info"><h2>Africa</h2><p>GHANA · KENYA · SENEGAL</p></div>
+    <div class="rank-badges">
+      <span class="badge badge-warm">English + French</span>
+      <span class="badge badge-digital">85%+ No Website</span>
+      <span class="badge badge-pay">Mobile Money</span>
+    </div>
+  </div>
+  <p style="font-size:11px;color:var(--muted);margin-bottom:16px;">Highest no-website rates on this list. Mobile money (M-Pesa, MoMo, Wave) solves payment friction. Very open to new business ideas.</p>
+  <div style="display:grid;gap:8px;">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;">
+      <div><span style="font-family:Syne,sans-serif;font-weight:700;">#04 🇬🇭 Ghana</span><br><span style="font-size:10px;color:var(--muted);">$200–$700 · ~85% no website · GHS</span></div>
+      <span class="badge badge-warn" style="background:rgba(64,208,160,0.12);color:var(--accent3);border:1px solid rgba(64,208,160,0.25);font-size:9px;padding:3px 8px;border-radius:4px;">⭐ You Know This Market</span>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;">
+      <div><span style="font-family:Syne,sans-serif;font-weight:700;">#07 🇰🇪 Kenya</span><br><span style="font-size:10px;color:var(--muted);">$250–$800 · ~82% no website · KES</span></div>
+      <span class="badge badge-digital">⭐ 7.4M SMEs</span>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;">
+      <div><span style="font-family:Syne,sans-serif;font-weight:700;">#09 🇸🇳 Senegal</span><br><span style="font-size:10px;color:var(--muted);">$200–$600 · ~88% no website · XOF</span></div>
+      <span class="badge badge-warm">⭐ Teranga Culture</span>
+    </div>
+  </div>
+</div>
+
+<!-- ASIA PANEL -->
+<div class="region-panel" id="panel-asia">
+  <div class="rank-header">
+    <div class="rank-num">🌏</div>
+    <div class="rank-info"><h2>Asia</h2><p>PHILIPPINES · VIETNAM</p></div>
+    <div class="rank-badges">
+      <span class="badge badge-warm">English Friendly</span>
+      <span class="badge badge-digital">75%+ No Website</span>
+      <span class="badge badge-pay">App-Based Payments</span>
+    </div>
+  </div>
+  <p style="font-size:11px;color:var(--muted);margin-bottom:16px;">Philippines is the easiest English cold-outreach market in Asia. Vietnam has explosive SME growth with near-zero web presence.</p>
+  <div style="display:grid;gap:8px;">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;">
+      <div><span style="font-family:Syne,sans-serif;font-weight:700;">#03 🇵🇭 Philippines</span><br><span style="font-size:10px;color:var(--muted);">$300–$900 · ~75% no website · PHP</span></div>
+      <span class="badge badge-warm">⭐ Best English Market</span>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;">
+      <div><span style="font-family:Syne,sans-serif;font-weight:700;">#08 🇻🇳 Vietnam</span><br><span style="font-size:10px;color:var(--muted);">$300–$800 · ~76% no website · VND</span></div>
+      <span class="badge badge-digital">⭐ Café & Spa Gold</span>
+    </div>
+  </div>
+</div>
+
+<!-- MENA PANEL -->
+<div class="region-panel" id="panel-mena">
+  <div class="rank-header">
+    <div class="rank-num">🌍</div>
+    <div class="rank-info"><h2>MENA</h2><p>MOROCCO</p></div>
+    <div class="rank-badges">
+      <span class="badge badge-warm">Hospitality Culture</span>
+      <span class="badge badge-digital">78% No Website</span>
+      <span class="badge badge-pay">French Outreach</span>
+    </div>
+  </div>
+  <p style="font-size:11px;color:var(--muted);margin-bottom:16px;">Morocco is the standout MENA market for warmth and opportunity. Riads, hammams, and restaurants are prime targets.</p>
+  <div style="display:grid;gap:8px;">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;">
+      <div><span style="font-family:Syne,sans-serif;font-weight:700;">#05 🇲🇦 Morocco</span><br><span style="font-size:10px;color:var(--muted);">$400–$1,200 · ~78% no website · MAD</span></div>
+      <span class="badge badge-warn" style="background:rgba(240,192,64,0.15);color:var(--accent);border:1px solid rgba(240,192,64,0.3);font-size:9px;padding:3px 8px;border-radius:4px;">⭐ Tourism Gold Mine</span>
+    </div>
+  </div>
+</div>
+
+<!-- EUROPE PANEL -->
+<div class="region-panel" id="panel-europe">
+  <div class="rank-header">
+    <div class="rank-num">🌍</div>
+    <div class="rank-info"><h2>Europe</h2><p>PORTUGAL</p></div>
+    <div class="rank-badges">
+      <span class="badge badge-warm">Friendliest in Europe</span>
+      <span class="badge badge-digital">62% No Website</span>
+      <span class="badge badge-pay">EUR Rates</span>
+    </div>
+  </div>
+  <p style="font-size:11px;color:var(--muted);margin-bottom:16px;">Portugal offers the highest revenue potential on this list in EUR. Friendlier cold outreach culture than any other Western European country.</p>
+  <div style="display:grid;gap:8px;">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;">
+      <div><span style="font-family:Syne,sans-serif;font-weight:700;">#10 🇵🇹 Portugal</span><br><span style="font-size:10px;color:var(--muted);">$700–$2,500 · ~62% no website · EUR</span></div>
+      <span class="badge badge-warn" style="background:rgba(224,90,138,0.15);color:var(--accent2);border:1px solid rgba(224,90,138,0.3);font-size:9px;padding:3px 8px;border-radius:4px;">⭐ Highest EUR Value</span>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<div class="footer">
+  <div class="footer-grid">
+    <div class="footer-section">
+      <h4>// Data Sources</h4>
+      <ul>
+        <li>World Bank WDI 2024</li>
+        <li>GSMA Mobile Economy Reports 2024</li>
+        <li>CAF Digital Economy Latin America 2023</li>
+        <li>Eurostat Digital Economy Index 2024</li>
+        <li>MinTIC Colombia · ANRT Morocco</li>
+        <li>DTI Philippines · VINASA Vietnam</li>
+        <li>INEC Ecuador · INEI Peru · GSS Ghana</li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>// FX Rates (Jun 2026)</h4>
+      <ul>
+        <li>1 USD = 4,050 COP (Colombia)</li>
+        <li>1 USD = 3.75 PEN (Peru)</li>
+        <li>1 USD = 57 PHP (Philippines)</li>
+        <li>1 USD = 15.5 GHS (Ghana)</li>
+        <li>1 USD = 130 KES (Kenya)</li>
+        <li>1 USD = 10.2 MAD (Morocco)</li>
+        <li>1 USD = 610 XOF (Senegal/CFA)</li>
+        <li>1 USD = 25,400 VND (Vietnam)</li>
+        <li>Ecuador uses USD · Portugal uses EUR</li>
+      </ul>
+    </div>
+  </div>
+  <p class="disclaimer">⚠ Pricing ranges are indicative estimates based on market research and reported freelance rates. No-website percentages are approximations from available digital economy reports. Always verify local conditions before prospecting. This dashboard is for strategic planning purposes only.</p>
+</div>
+
+<script>
+  function switchTab(region) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.region-panel').forEach(p => p.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('panel-' + region).classList.add('active');
+  }
+
+  function toggleCard(card) {
+    const isExpanded = card.classList.contains('expanded');
+    document.querySelectorAll('.country-card').forEach(c => c.classList.remove('expanded'));
+    if (!isExpanded) card.classList.add('expanded');
+  }
+</script>
+</body>
+</html>
